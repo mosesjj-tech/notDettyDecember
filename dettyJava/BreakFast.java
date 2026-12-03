@@ -1,22 +1,24 @@
+import java.util.Scanner;
+
 public class BreakFast {
 
     public static boolean areInLove(int flower1, int flower2) {
-
-        if (flower1 % 2 == 0 && flower2 % 2 != 0) {
-            return true;
-        }
-
-        if (flower1 % 2 != 0 && flower2 % 2 == 0) {
-            return true;
-        }
-
-        return false;
+        return (flower1 % 2 == 0 && flower2 % 2 != 0)
+                || (flower1 % 2 != 0 && flower2 % 2 == 0);
     }
 
     public static void main(String[] args) {
 
-        System.out.println(areInLove(4, 7));
-        System.out.println(areInLove(3, 5));
-        System.out.println(areInLove(2, 6));
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Enter Timmy's flower petals: ");
+        int timmy = input.nextInt();
+
+        System.out.print("Enter Sarah's flower petals: ");
+        int sarah = input.nextInt();
+
+        System.out.println(areInLove(timmy, sarah));
+
+        input.close();
     }
 }
