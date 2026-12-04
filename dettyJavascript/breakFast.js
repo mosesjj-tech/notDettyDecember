@@ -1,8 +1,18 @@
-function areInLove(flower1, flower2) {
-    return (flower1 % 2 === 0 && flower2 % 2 !== 0)
-        || (flower1 % 2 !== 0 && flower2 % 2 === 0);
+const readline = require("readline");
+
+const input = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+
+function splitWords(sentence) {
+    return sentence.split(" ");
 }
 
-console.log(areInLove(4, 7));
-console.log(areInLove(3, 5));
-console.log(areInLove(8, 2));
+input.question("Enter a sentence: ", function(sentence) {
+    let words = splitWords(sentence);
+
+    console.log(words);
+
+    input.close();
+});
